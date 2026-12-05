@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="AI Engineer AIE CODE 2026 中文字幕与可搜索全文。" />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="icon" href="data:," />
+    <title>AIE CODE 2026 · 中文字幕</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="返回首页">
+        <span class="brand-mark">AIE</span>
+        <span class="brand-text">CODE <b>2026</b></span>
+      </a>
+      <nav class="top-actions" aria-label="页面操作">
+        <a class="ghost-link" href="https://www.youtube.com/watch?v=ZZ19zhYnDKY" target="_blank" rel="noreferrer">原视频 ↗</a>
+        <a class="ghost-link" href="https://github.com/changshiyu12138/aie-code-zh-subtitles" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="player-column" aria-label="视频与播放控制">
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe
+              id="player"
+              src="https://www.youtube.com/embed/ZZ19zhYnDKY?enablejsapi=1&rel=0"
+              title="AIE CODE 2026"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-meta">
+            <p class="eyebrow">AI Engineer · System One</p>
+            <h1>AIE CODE 2026</h1>
+            <p class="subtitle">Google DeepMind、Anthropic、SpaceXSI、TypeSafe、Lovable、Ramp 等</p>
+            <div class="meta-row">
+              <span id="durationLabel">8 小时 58 分</span>
+              <span class="dot">·</span>
+              <span id="segmentCount">正在加载字幕…</span>
+              <span class="dot">·</span>
+              <span>简体中文机器翻译</span>
+            </div>
+          </div>
+          <div class="progress-block">
+            <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-fill"></div></div>
+            <div class="progress-labels"><span id="currentTime">00:00:00</span><span id="totalTime">08:58:20</span></div>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            <input id="searchInput" type="search" placeholder="搜索字幕内容，按 / 快速聚焦" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <div class="control-row">
+            <label class="select-label" for="languageSelect">显示语言</label>
+            <select id="languageSelect">
+              <option value="zh">仅中文</option>
+              <option value="bilingual" selected>中英双语</option>
+              <option value="en">仅英文</option>
+            </select>
+            <label class="switch-label">
+              <input id="autoScrollToggle" type="checkbox" checked />
+              <span>跟随播放</span>
+            </label>
+          </div>
+          <div class="download-row">
+            <a class="download-link" href="data/zh-cn.vtt" download>中文字幕 .vtt</a>
+            <a class="download-link" href="data/en-orig.vtt" download>英文原字幕 .vtt</a>
+            <a class="download-link" href="data/subtitles.json" download>JSON 数据</a>
+          </div>
+        </div>
+
+        <aside class="notice-card">
+          <strong>阅读提示</strong>
+          <p>字幕来自 YouTube 自动语音识别，再经机器翻译；人名、术语和标点可能不够准确。点击任意时间戳可跳转播放。</p>
+        </aside>
+      </section>
+
+      <section class="transcript-column" aria-label="字幕全文">
+        <div class="transcript-header">
+          <div>
+            <p class="eyebrow">Searchable transcript</p>
+            <h2>中文字幕全文</h2>
+          </div>
+          <span id="resultCount" class="result-count" aria-live="polite">—</span>
+        </div>
+        <nav id="chapterNav" class="chapter-nav" aria-label="快速跳转章节"></nav>
+        <div id="cueList" class="cue-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>没有找到匹配的字幕。</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AIE CODE 2026 · 中文字幕</span>
+      <span>视频版权归 AI Engineer 所有 · 本页为经授权的字幕整理</span>
+    </footer>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

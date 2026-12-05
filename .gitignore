@@ -1,0 +1,4 @@
+data/translation-progress.json
+__pycache__/
+*.pyc
+.DS_Store
